@@ -1,12 +1,10 @@
 # IntentChord
 
-**Keep humans in control of AI-assisted software development.**
+**Make AI-assisted code changes easier to review and keep the final decision with a person.**
 
-IntentChord is a local-first, owner-governed development workflow that connects a task to its authorized source context, confirmed scope, agent-specific execution instructions, evidence, and a final human decision.
+IntentChord is an experimental, local-first workflow for developers who need more than an agent's “done” message. It connects a task to its approved source, confirmed scope, execution instructions, review evidence, and a human decision.
 
-AI coding agents can propose changes and report success. IntentChord is designed to help answer the harder questions: **What was the agent authorized to do? What source was it working from? What evidence supports its result? Who decides whether the work is accepted?**
-
-IntentChord is **not merely a prompt generator**: it connects agent-specific instructions to explicit source authority, evidence review, and human approval.
+**In plain language:** define what the agent may work on, check its changes against that boundary, and decide yourself whether to accept the result.
 
 **This is a public, collaborative development repository.** You are welcome to inspect the code, raise issues, discuss improvements, and propose pull requests. The source is available under **PolyForm Noncommercial 1.0.0**, not an OSI-approved open-source license; please read [License and contributions](#license-and-contributions).
 
@@ -20,6 +18,12 @@ IntentChord is **not merely a prompt generator**: it connects agent-specific ins
 - **Human decision.** An agent's report is not the final approval. The owner reviews the result and decides what happens next.
 
 These are the components and workflows represented in this repository. Their existence in source does **not** mean every path has completed end-to-end production acceptance.
+
+## A concrete example
+
+Suppose you ask an AI coding agent to change the error message on a login screen. With the IntentChord workflow, the owner defines the task and source boundary first; the agent receives instructions for that approved task; then a reviewer checks the reported result against the actual source changes and evidence. The owner—not the agent's success message—decides whether the work is accepted.
+
+This is an illustration of the intended workflow, not a hosted demo or a claim that every step is fully integrated for every execution channel.
 
 ## The workflow
 
@@ -70,7 +74,9 @@ The codebase includes a Next.js / React / TypeScript interface, PostgreSQL-backe
 
 ## Get started as a developer
 
-This source snapshot uses **Node.js 25.2.1**, **npm 11.6.2**, and a separate **PostgreSQL development database**. Windows and a compatible .NET SDK are required for the Windows-native filesystem authority portions.
+IntentChord is a development project, not a hosted service or a one-click plugin. Local setup requires a separate PostgreSQL development database; Windows and a compatible .NET SDK are needed for Windows-native filesystem features.
+
+This source snapshot uses **Node.js 25.2.1** and **npm 11.6.2**.
 
 1. Read [Developer Setup](docs/DEVELOPER_SETUP.md) and review [.env.example](.env.example).
 2. Configure a private `.env.local` with **development-only** credentials. Never commit it.
